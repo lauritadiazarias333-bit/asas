@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASAS – Aprendiendo a sentir, aprendiendo a ser</title>
+  <link rel="icon" type="image/jpeg" href="./assets/asas-favicon.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Nunito', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif; }
+    .video-wrap { position: relative; width: 100%; padding-top: 56.25%; border-radius: 0.75rem; overflow: hidden; background: #e5e7eb; }
+    .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hidden-section { display: none; }
+    .nav-active {
+      background-color: rgb(219 234 254);
+      color: rgb(29 78 216) !important;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-800">
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm border-b border-gray-200 z-50">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <button id="logoBtn" class="flex items-center cursor-pointer">
+          <img src="./assets/asas-favicon.jpeg" alt="Logo ASAS" class="w-16 h-16 rounded-xl object-cover">
+
+          <span class="ml-4 text-2xl font-extrabold text-gray-900">ASAS - Aprendiendo a sentir, Aprendiendo a ser</span>
+        </button>
+        <!-- Desktop menu -->
+        <div class="hidden md:flex items-center gap-2" id="desktopMenu"></div>
+        <!-- Mobile button -->
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-md text-gray-700 hover:text-blue-600 hover:bg-gray-50" aria-label="Abrir menú">
+          <svg id="menuIcon" xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+          <svg id="closeIcon" xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <!-- Mobile menu -->
+      <div id="mobileMenu" class="md:hidden hidden">
+        <div class="px-2 pt-2 pb-3 space-y-1 bg-white border-t border-gray-200" id="mobileMenuItems"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MODAL -->
+  <div id="modalOverlay" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between p-6 border-b border-gray-200">
+        <h3 id="modalTitle" class="text-2xl font-bold text-gray-900"></h3>
+        <button id="modalCloseBtn" class="text-gray-500 hover:text-gray-700" aria-label="Cerrar modal">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modalContent" class="p-6"></div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="pt-24">
+    <!-- INICIO -->
+    <section data-section="inicio" class="min-h-screen bg-gradient-to-br from-green-50 to-blue-50">
+      <div class="max-w-7xl mx-auto px-6 py-12">
+        <div class="text-center mb-16">
+          <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 mb-6">Aprendiendo a sentir, aprendiendo a ser</h1>
+          <p class="text-xl md:text-2xl text-gray-700 max-w-3xl mx-auto mb-8">
+            Este proyecto busca fortalecer las habilidades socioemocionales en estudiantes de primaria, proporcionando herramientas prácticas para docentes y creando un ambiente de aprendizaje más empático y efectivo.
+          </p>
+        </div>
+        <div class="max-w-4xl mx-auto mb-12">
+          <div class="bg-white rounded-2xl shadow-lg p-8">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6 text-center">¿Por qué son importantes las Habilidades Socioemocionales?</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="text-center">
+                <div class="bg-green-100 rounded-full p-4 mx-auto w-16 h-16 flex items-center justify-center mb-4">
+                  <!-- Users icon -->
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h3 class="text-xl md:text-2xl font-semibold text-gray-900 mb-2">Mejora la Convivencia</h3>
+                <p class="text-gray-600">Reduce conflictos y fortalece las relaciones interpersonales en el aula.</p>
+              </div>
+              <div class="text-center">
+                <div class="bg-blue-100 rounded-full p-4 mx-auto w-16 h-16 flex items-center justify-center mb-4">
+                  <!-- BookOpen icon -->
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16a2 2 0 0 0 2 2h7"/><path d="M22 4v16a2 2 0 0 1-2 2h-7"/><path d="M2 4h7a2 2 0 0 1 2 2v16"/><path d="M22 4h-7a2 2 0 0 0-2 2v16"/></svg>
+                </div>
+                <h3 class="text-xl md:text-2xl font-semibold text-gray-900 mb-2">Rendimiento Escolar</h3>
+                <p class="text-gray-600">Estudiantes emocionalmente estables muestran mejor desempeño académico.</p>
+              </div>
+              <div class="text-center">
+                <div class="bg-yellow-100 rounded-full p-4 mx-auto w-16 h-16 flex items-center justify-center mb-4">
+                  <!-- Heart icon -->
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-yellow-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </div>
+                <h3 class="text-xl md:text-2xl font-semibold text-gray-900 mb-2">Fortalece la Autoestima</h3>
+                <p class="text-gray-600">Desarrolla la confianza y el autoconocimiento en los estudiantes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="max-w-4xl mx-auto">
+          <div class="bg-blue-600 text-white rounded-2xl p-6">
+            <h3 class="text-2xl font-bold mb-3">Marco Legal en Colombia</h3>
+            <p class="text-blue-100">En Colombia, el proyecto de ley 158 de 2020 promueve la inclusión de programas de educación socioemocional en las instituciones educativas, reconociendo su importancia para el desarrollo integral de los estudiantes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONCEPTOS -->
+    <section data-section="conceptos" class="min-h-screen bg-gradient-to-br from-yellow-50 to-green-50 hidden-section">
+      <div class="max-w-7xl mx-auto px-6 py-12">
+        <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 mb-12 text-center">Conceptos Clave</h1>
+
+        <div class="max-w-4xl mx-auto space-y-4" id="accordion">
+          <!-- 1 Autoconciencia -->
+          <div class="border border-gray-200 rounded-xl overflow-hidden">
+            <button class="w-full px-6 py-5 bg-white hover:bg-gray-50 flex items-center justify-between" data-acc-btn>
+              <span class="text-xl md:text-2xl font-semibold">🌱 Autoconciencia</span>
+              <span class="acc-icon text-xl">▼</span>
+            </button>
+            <div class="px-6 py-5 bg-gray-50 border-t border-gray-200 hidden" data-acc-panel>
+              <p class="text-gray-700 mb-4">La autoconciencia es la habilidad de reconocer lo que sentimos, pensamos y valoramos. Nos permite entender por qué actuamos de cierta manera y cómo nuestras emociones influyen en nuestras decisiones.
+Cuando una persona desarrolla su autoconciencia, puede comprender mejor sus fortalezas, aceptar sus debilidades y tomar decisiones más conscientes para crecer y relacionarse mejor con los demás.
+</p>
+              <div class="video-wrap mb-4">
+                <iframe src="https://www.youtube.com/embed/KkCIIQyevjo?si=OQbyvsoQpRpQWHuP" title="Autoconciencia" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <p class="text-gray-600"><strong>Para qué sirve:</strong> Ayuda a los estudiantes a identificar sus fortalezas y áreas de mejora, promoviendo un crecimiento personal saludable.</p>
+            </div>
+          </div>
+          <!-- 2 Autorregulación -->
+          <div class="border border-gray-200 rounded-xl overflow-hidden">
+            <button class="w-full px-6 py-5 bg-white hover:bg-gray-50 flex items-center justify-between" data-acc-btn>
+              <span class="text-xl md:text-2xl font-semibold">🔥 Autorregulación Emocional</span>
+              <span class="acc-icon text-xl">▼</span>
+            </button>
+            <div class="px-6 py-5 bg-gray-50 border-t border-gray-200 hidden" data-acc-panel>
+              <p class="text-gray-700 mb-4">La autorregulación emocional es la capacidad de reconocer nuestras emociones y aprender a manejarlas de manera adecuada. Significa saber cómo reaccionar ante lo que sentimos, sin dejarnos llevar por la ira, la tristeza o la frustración.
+Cuando una persona se autorregula, puede mantener la calma, pensar antes de actuar y elegir respuestas que le ayuden a sentirse mejor y convivir de forma positiva con los demás.
+</p>
+              <div class="video-wrap mb-4">
+                <iframe src="https://www.youtube.com/embed/qFDEfxskrD4?si=RoMSlkYmAozN8NXq" title="Autorregulación Emocional" frameborder="0" allowfullscreen></iframe>
+              </div>
+              <p class="text-gray-600">Permite a los estudiantes responder de manera reflexiva en lugar de reactiva, mejorando su capacidad de toma de decisiones.</p>
+            </div>
+          </div>
+          <!-- 3 Empatía -->
+          <div class="border border-gray-200 rounded-xl overflow-hidden">
+            <button class="w-full px-6 py-5 bg-white hover:bg-gray-50 flex items-center justify-between" data-acc-btn>
+              <span class="text-xl md:text-2xl font-semibold">🤝 Empatía</span>
+              <span class="acc-icon text-xl">▼</span>
+            </button>
+            <div class="px-6 py-5 bg-gray-50 border-t border-gray-200 hidden" data-acc-panel>
+              <p class="text-gray-700 mb-4">La empatía es la capacidad de ponerse en el lugar de otra persona, comprender cómo se siente y responder con respeto y amabilidad. Ser empático significa escuchar con atención, entender que los demás también tienen emociones y mostrar interés genuino por su bienestar.
+Cuando desarrollamos la empatía, fortalecemos nuestras relaciones, aprendemos a convivir mejor y contribuimos a un ambiente más solidario y comprensivo.
+</p>
+              <div class="video-wrap mb-4">
+                <iframe src="https://www.youtube.com/embed/Fp30_V5HYNk?si=6MNOcXl0LdoHXG8Q" title="Empatía" frameborder="0" allowfullscreen></iframe>
+              </div>
+              <p class="text-gray-600">Fundamental para construir relaciones sólidas y crear un ambiente de respeto y comprensión mutua.</p>
+            </div>
+          </div>
+          <!-- 4 Habilidades Sociales -->
+          <div class="border border-gray-200 rounded-xl overflow-hidden">
+            <button class="w-full px-6 py-5 bg-white hover:bg-gray-50 flex items-center justify-between" data-acc-btn>
+              <span class="text-xl md:text-2xl font-semibold">💬 Habilidades Sociales</span>
+              <span class="acc-icon text-xl">▼</span>
+            </button>
+            <div class="px-6 py-5 bg-gray-50 border-t border-gray-200 hidden" data-acc-panel>
+              <p class="text-gray-700 mb-4">Las habilidades sociales son las herramientas que usamos para relacionarnos y comunicarnos de forma positiva con los demás. Incluyen escuchar, respetar, compartir, trabajar en equipo y resolver conflictos de manera pacífica.
+Desarrollar estas habilidades nos ayuda a crear relaciones sanas, a convivir mejor en el aula y a construir un ambiente donde todos se sientan valorados y comprendidos.
+</p>
+              <div class="video-wrap mb-4">
+                <iframe src="https://www.youtube.com/embed/hxU1fIJh9KM?si=89Wzc6xwn0uf2UcK" title="Habilidades Sociales" frameborder="0" allowfullscreen></iframe>
+              </div>
+              <p class="text-gray-600">Incluyen comunicación asertiva, resolución de conflictos, trabajo en equipo y liderazgo.</p>
+            </div>
+          </div>
+          <!-- 5 Comunicación asertiva -->
+          <div class="border border-gray-200 rounded-xl overflow-hidden">
+            <button class="w-full px-6 py-5 bg-white hover:bg-gray-50 flex items-center justify-between" data-acc-btn>
+              <span class="text-xl md:text-2xl font-semibold">🗣️ Comunicación asertiva</span>
+              <span class="acc-icon text-xl">▼</span>
+            </button>
+            <div class="px-6 py-5 bg-gray-50 border-t border-gray-200 hidden" data-acc-panel>
+              <p class="text-gray-700 mb-4">
+                La comunicación asertiva es la habilidad de expresar lo que pensamos, sentimos y necesitamos de manera clara, respetuosa y tranquila, sin lastimar a los demás ni quedarnos callados.
+Ser asertivo significa saber decir “sí” o “no” cuando es necesario, escuchar con atención y buscar acuerdos donde todos se sientan escuchados y valorados.
+              </p>
+              <div class="video-wrap mb-4">
+                <iframe src="https://www.youtube.com/embed/ZgmSfdE2y-s?si=prVtRoKGZSTrkxaq" title="Comunicación asertiva" frameborder="0" allowfullscreen></iframe>
+              </div>
+              <p class="text-gray-600">Favorece acuerdos, relaciones sanas y la resolución pacífica de conflictos.</p>
+            </div>
+          </div>
+          <!-- 6 Convivencia -->
+          <div class="border border-gray-200 rounded-xl overflow-hidden">
+            <button class="w-full px-6 py-5 bg-white hover:bg-gray-50 flex items-center justify-between" data-acc-btn>
+              <span class="text-xl md:text-2xl font-semibold">🌿 Convivencia</span>
+              <span class="acc-icon text-xl">▼</span>
+            </button>
+            <div class="px-6 py-5 bg-gray-50 border-t border-gray-200 hidden" data-acc-panel>
+              <p class="text-gray-700 mb-4">
+                La convivencia es la manera en que compartimos y nos relacionamos con las personas que nos rodean, respetando las diferencias y colaborando para mantener un ambiente tranquilo y alegre.
+Convivir bien significa escuchar, dialogar, cumplir acuerdos y cuidar el bienestar de todos.
+Una buena convivencia permite construir espacios donde cada persona se siente aceptada, segura y feliz de participar.
+              </p>
+              <div class="video-wrap mb-4">
+                <iframe src="https://www.youtube.com/embed/b8Fj-UCsXrc?si=-aFUA-vU8CqqVXjB" title="Convivencia" frameborder="0" allowfullscreen></iframe>
+              </div>
+              <p class="text-gray-600">Promueve ambientes seguros y vínculos positivos dentro y fuera del aula.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVIDADES -->
+    <section data-section="actividades" class="min-h-screen bg-gradient-to-br from-blue-50 to-yellow-50 hidden-section">
+      <div class="max-w-7xl mx-auto px-6 py-12">
+        <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 mb-12 text-center">Actividades en el Aula</h1>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <!-- Card 1 -->
+          <article class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+            <div class="p-6">
+              <h3 class="text-xl md:text-2xl font-semibold mb-3">Reconocimiento Emocional</h3>
+              <p class="text-gray-600 mb-4">Actividad para que los estudiantes aprendan a identificar y nombrar diferentes emociones a través de ejercicios prácticos y dinámicos.</p>
+              <div class="video-wrap mb-4"><iframe src="https://www.youtube.com/embed/tYZkNimeqkU?si=52u38E1kYkWNapif" title="Reconocimiento Emocional" frameborder="0" allowfullscreen></iframe></div>
+              <a class="w-full inline-flex items-center justify-center bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition" href="Emojis de emociones.pdf" download>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Descargar guía PDF
+              </a>
+            </div>
+          </article>
+          <!-- Card 2 -->
+          <article class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+            <div class="p-6">
+              <h3 class="text-xl md:text-2xl font-semibold mb-3">Rueda de Emociones</h3>
+              <p class="text-gray-600 mb-4">Herramienta visual interactiva que ayuda a los estudiantes a expresar y comprender mejor sus estados emocionales.</p>
+              <div class="video-wrap mb-4"><iframe src="https://www.youtube.com/embed/jd7jdrDqXSY?si=6E08RrsDe1gIGhJh" title="Rueda de Emociones" frameborder="0" allowfullscreen></iframe></div>
+              <a class="w-full inline-flex items-center justify-center bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition" href="Siluetas del cuerpo.pdf" download>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Descargar guía PDF
+              </a>
+            </div>
+          </article>
+          <!-- Card 3 -->
+          <article class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+            <div class="p-6">
+              <h3 class="text-xl md:text-2xl font-semibold mb-3">Teatro de Roles</h3>
+              <p class="text-gray-600 mb-4">Dramatización de situaciones cotidianas para practicar habilidades sociales y desarrollar empatía hacia otros.</p>
+              <div class="video-wrap mb-4"><iframe src="https://www.youtube.com/embed/8_6EE6rv7C8?si=mNl7oDzDGQCYnYwh" title="Teatro de Roles" frameborder="0" allowfullscreen></iframe></div>
+              <a class="w-full inline-flex items-center justify-center bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition" href="Teatro de roles.pdf" download>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Descargar guía PDF
+              </a>
+            </div>
+          </article>
+
+          <!-- NUEVAS: Card 4 Caja de los Abrazos -->
+          <article class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+            <div class="p-6">
+              <h3 class="text-xl md:text-2xl font-semibold mb-3">Caja de los Abrazos</h3>
+              <p class="text-gray-600 mb-4">
+               Actividad para que los niños expresen y compartan sus emociones a través del juego y la empatía. En la “Caja de los Abrazos” descubren diferentes tipos de abrazos, fortaleciendo la unión y el apoyo entre compañeros.
+              </p>
+              <div class="video-wrap mb-4"><iframe src="https://www.youtube.com/embed/z1MZn5KrDvY?si=pgYF8dO23jyMhWlA" title="Caja de los Abrazos" frameborder="0" allowfullscreen></iframe></div>
+              <a class="w-full inline-flex items-center justify-center bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition" href="TARJETAS.pdf" download>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Descargar guía PDF
+              </a>
+            </div>
+          </article>
+
+          <!-- NUEVAS: Card 5 Emociómetro -->
+          <article class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+            <div class="p-6">
+              <h3 class="text-xl md:text-2xl font-semibold mb-3">Emociómetro</h3>
+              <p class="text-gray-600 mb-4">
+                Actividad para explorar las emociones a través del color. Cada estudiante recibe una hoja con siete emociones y colorea la intensidad con la que las sintió, aprendiendo a reconocer y expresar lo que siente.
+              </p>
+              <div class="video-wrap mb-4"><iframe src="https://www.youtube.com/embed/5qGAMebbxeg?si=LrBOrr4Q-0e5TD90" title="Emociómetro" frameborder="0" allowfullscreen></iframe></div>
+              <a class="w-full inline-flex items-center justify-center bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition" href="Emociómetro.pdf" download>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Descargar guía PDF
+              </a>
+            </div>
+          </article>
+
+          <!-- NUEVAS: Card 6 Consejos desde la Silla Caliente -->
+          <article class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+            <div class="p-6">
+              <h3 class="text-xl md:text-2xl font-semibold mb-3">Consejos desde la Silla Caliente</h3>
+              <p class="text-gray-600 mb-4">
+                Los estudiantes comparten experiencias que despiertan emociones intensas y, mediante el diálogo y la reflexión, aprenden a reconocerlas y manejarlas de forma positiva.
+              </p>
+              <div class="video-wrap mb-4"><iframe src="https://www.youtube.com/embed/g0iW0nHVNck?si=IPz546DoyiVd7FX7" title="Consejos desde la Silla Caliente" frameborder="0" allowfullscreen></iframe></div>
+              <a class="w-full inline-flex items-center justify-center bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition" href="Linea del tiempo - emociones.pdf" download>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Descargar guía PDF
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TÉCNICAS -->
+    <section data-section="tecnicas" class="min-h-screen bg-gradient-to-br from-green-50 to-yellow-50 hidden-section">
+      <div class="max-w-7xl mx-auto px-6 py-12">
+        <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 mb-12 text-center">Técnicas Docentes</h1>
+        <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+          <!-- 1 Respiración Consciente -->
+          <button class="bg-white rounded-2xl shadow-lg p-8 text-center hover:shadow-xl transition" data-modal-title="Respiración Consciente" data-modal-content='{"p":" Ejercicio guiado de mindfulness para ayudar a los estudiantes a relajarse, concentrarse y reconectarse con el momento presente a través de la respiración.","video":"https://www.youtube.com/embed/OtWDGjkbjk0?si=QAiiiNIYmVNn9WQk"}'>
+            <div class="text-6xl mb-4">🌱</div>
+            <h3 class="text-xl md:text-2xl font-semibold mb-2">Respiración Consciente</h3>
+            <p class="text-gray-600">Técnica de mindfulness para calmar y centrar la mente</p>
+          </button>
+          <!-- 2 Diario Emocional -->
+          <button class="bg-white rounded-2xl shadow-lg p-8 text-center hover:shadow-xl transition" data-modal-title="Diario Emocional" data-modal-content='{"p":"Registro personal donde los niños expresan cómo se sienten cada día mediante palabras o dibujos, fortaleciendo su autoconocimiento emocional.","video":"https://www.youtube.com/embed/tmwpApFKLT8?si=N9Rvy_7K5pmWeidy"}'>
+            <div class="text-6xl mb-4">📘</div>
+            <h3 class="text-xl md:text-2xl font-semibold mb-2">Diario Emocional</h3>
+            <p class="text-gray-600">Registro personal de emociones y pensamientos</p>
+          </button>
+          <!-- 3 Círculo de la Palabra -->
+          <button class="bg-white rounded-2xl shadow-lg p-8 text-center hover:shadow-xl transition" data-modal-title="Círculo de la Palabra" data-modal-content='{"p":"Espacio seguro para que los estudiantes compartan sus sentimientos, escuchen a los demás y aprendan a comunicarse con respeto y empatía.","video":"https://www.youtube.com/embed/kX-rcFuwasw?si=r5CorPajKLmq7oXo"}'>
+            <div class="text-6xl mb-4">🎥</div>
+            <h3 class="text-xl md:text-2xl font-semibold mb-2">Círculo de la Palabra</h3>
+            <p class="text-gray-600">Espacio seguro para compartir y escuchar</p>
+          </button>
+
+          <!-- NUEVAS -->
+          <!-- 4 Próximamente -->
+          <button class="bg-white rounded-2xl shadow-lg p-8 text-center hover:shadow-xl transition" data-modal-title="Bailar y congelar emociones" data-modal-content='{"p":"Actividad lúdica donde los estudiantes expresan distintas emociones con el cuerpo y aprenden a reconocerlas al detenerse como estatuas, fortaleciendo la conciencia emocional y la expresión corporal.","video":"https://www.youtube.com/embed/ON75M_92YwA?si=rAQr1WdbpqRdPTlO"}'>
+            <div class="text-6xl mb-4">💃</div>
+            <h3 class="text-xl md:text-2xl font-semibold mb-2">Bailar y congelar emociones</h3>
+            <p class="text-gray-600">Espacio para expresar y reconocer emociones con el cuerpo.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- HECHO CON CORAZÓN -->
+  <section data-section="contacto" class="min-h-screen bg-gradient-to-br from-blue-50 to-green-50 hidden-section">
+  <div class="max-w-7xl mx-auto px-6 py-12">
+    <!-- Título principal de la sección -->
+    <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 mb-12 text-center">
+      Hecho con corazón
+    </h1>
+
+    <!-- Subencabezado del proyecto (se mantiene) -->
+    <div class="max-w-2xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-lg p-8 text-center">
+        <div class="mb-8">
+          <h2 class="text-2xl md:text-3xl font-extrabold mb-4">
+            Proyecto: Aprendiendo a sentir, aprendiendo a ser
+          </h2>
+          <p class="text-gray-600">
+            Fortalecimiento de habilidades socioemocionales en educación primaria
+          </p>
+        </div>
+
+        <!-- Integrantes -->
+        <div class="space-y-4 text-center">
+          <h3 class="text-xl font-bold text-gray-900">Integrantes del proyecto</h3>
+          <ul class="list-disc list-inside text-gray-700 italic inline-block text-left">
+            <li>Laura Daniela Díaz Arias</li>
+            <li>Laura Camila Duarte Barreto</li>
+            <li>Gabriela Garzón Laverde</li>
+            <li>Laura Camila Reyes Hurtado</li>
+            <li>Marcel Katherine Vélez García</li>
+          </ul>
+        </div>
+
+        <!-- Propósito sintetizado -->
+        <div class="mt-8 text-center">
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Propósito de este proyecto</h3>
+          <p class="text-gray-700 text-center">
+            La alternativa ofrece formatos y guías simples que facilitan la enseñanza de habilidades
+            socioemocionales y apoyan a los docentes con ideas aplicables. Responde a la falta de herramientas,
+            es de fácil acceso y se adapta en el tiempo. Su componente digital permite ampliar recursos en línea,
+            fortaleciendo la educación socioemocional en el Instituto Marsella y la formación integral de los estudiantes.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-800 text-white py-8">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <p class="text-sm text-gray-300">Proyecto institucional de tesis – 2025</p>
+    </div>
+  </footer>
+
+  <script>
+    // --- Configuración de secciones ---
+    const sections = [
+      { id: 'inicio', name: 'Inicio' },
+      { id: 'conceptos', name: 'Conceptos Clave' },
+      { id: 'actividades', name: 'Actividades en el Aula' },
+      { id: 'tecnicas', name: 'Técnicas Docentes' },
+      { id: 'contacto', name: 'Hecho con corazón' }
+    ];
+
+    const desktopMenu = document.getElementById('desktopMenu');
+    const mobileMenuItems = document.getElementById('mobileMenuItems');
+
+    function buildMenus() {
+      sections.forEach(s => {
+        const btnDesk = document.createElement('button');
+        btnDesk.className =
+          'px-4 py-2 rounded-lg text-base md:text-lg font-bold text-gray-700 hover:text-blue-700 hover:bg-gray-50 transition';
+        btnDesk.textContent = s.name;
+        btnDesk.dataset.target = s.id;
+        btnDesk.addEventListener('click', () => setActiveSection(s.id));
+        desktopMenu.appendChild(btnDesk);
+
+        const btnMob = document.createElement('button');
+        btnMob.className =
+          'block w-full text-left px-4 py-3 rounded-md text-lg font-semibold text-gray-700 hover:text-blue-700 hover:bg-gray-50 transition';
+        btnMob.textContent = s.name;
+        btnMob.dataset.target = s.id;
+        btnMob.addEventListener('click', () => { setActiveSection(s.id); toggleMobileMenu(false); });
+        mobileMenuItems.appendChild(btnMob);
+      });
+      setActiveSection('inicio');
+    }
+
+    function setActiveSection(id) {
+      document.querySelectorAll('[data-section]').forEach(sec => {
+        if (sec.getAttribute('data-section') === id) sec.classList.remove('hidden-section');
+        else sec.classList.add('hidden-section');
+      });
+      // Marcar activo en menús
+      document.querySelectorAll('#desktopMenu button').forEach(btn => {
+        if (btn.dataset.target === id) btn.classList.add('nav-active'); else btn.classList.remove('nav-active');
+      });
+      document.querySelectorAll('#mobileMenuItems button').forEach(btn => {
+        if (btn.dataset.target === id) btn.classList.add('nav-active'); else btn.classList.remove('nav-active');
+      });
+      toggleMobileMenu(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Logo => Inicio
+    document.getElementById('logoBtn').addEventListener('click', () => setActiveSection('inicio'));
+
+    // --- Mobile menu ---
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+    const closeIcon = document.getElementById('closeIcon');
+
+    function toggleMobileMenu(forceState) {
+      const open = typeof forceState === 'boolean' ? forceState : mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !open);
+      menuIcon.classList.toggle('hidden', open);
+      closeIcon.classList.toggle('hidden', !open);
+    }
+    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+
+    // --- Acordeones ---
+    function initAccordions() {
+      document.querySelectorAll('#accordion [data-acc-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const panel = btn.parentElement.querySelector('[data-acc-panel]');
+          const icon = btn.querySelector('.acc-icon');
+          const isOpen = !panel.classList.contains('hidden');
+          // Cerrar todos
+          document.querySelectorAll('#accordion [data-acc-panel]').forEach(p => p.classList.add('hidden'));
+          document.querySelectorAll('#accordion .acc-icon').forEach(i => i.textContent = '▼');
+          // Abrir si estaba cerrado
+          if (!isOpen) {
+            panel.classList.remove('hidden');
+            icon.textContent = '▲';
+          }
+        });
+      });
+    }
+
+    // --- Modal ---
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalContent = document.getElementById('modalContent');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+    function openModal(title, contentObj) {
+      modalTitle.textContent = title;
+      const html = `
+        <p class="mb-4 text-gray-700">${contentObj.p}</p>
+        <div class="video-wrap">
+          <iframe src="${contentObj.video}" title="${title}" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+      `;
+      modalContent.innerHTML = html;
+      modalOverlay.classList.remove('hidden');
+      modalOverlay.classList.add('flex');
+    }
+    function closeModal() {
+      modalOverlay.classList.add('hidden');
+      modalOverlay.classList.remove('flex');
+      modalTitle.textContent = '';
+      modalContent.innerHTML = '';
+    }
+    modalCloseBtn.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
+
+    function initTechniqueCards() {
+      document.querySelectorAll('[data-modal-title]').forEach(card => {
+        card.addEventListener('click', () => {
+          const title = card.getAttribute('data-modal-title');
+          const content = JSON.parse(card.getAttribute('data-modal-content'));
+          openModal(title, content);
+        });
+      });
+    }
+
+    // Inicializar
+    buildMenus();
+    initAccordions();
+    initTechniqueCards();
+  </script>
+</body>
+</html>
